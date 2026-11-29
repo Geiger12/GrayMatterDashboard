@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="MSRAI_Label_dbd012e0-e600-4c3e-83b7-7d3141c15efc_AI_Disclosure" content="Made with AI">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>GrayMatter D365 Dashboard: Quick Setup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&family=Open+Sans:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#F5F5F5;--surface:#FFFFFF;--ink:#333333;--muted:#566370;--line:#D9E0E6;--accent:#1F6F99;--navy:#0F4C75;--soft:#E6F1F8;--cta:#F28C38;--ctaink:#222222;--warnsoft:#FFF4E8;--warn:#6B3A00;--shadow:0 8px 24px rgba(15,76,117,.10);--r:14px}
+@media (prefers-color-scheme: dark){:root{--bg:#0A2236;--surface:#0F2F47;--ink:#F5F5F5;--muted:#B7C4CE;--line:#27495F;--accent:#6CB6E4;--navy:#0F4C75;--soft:#123A57;--warnsoft:#2B2214;--warn:#FFD9A8;--shadow:0 8px 24px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-block-start:72px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Open Sans","Segoe UI",system-ui,Arial,sans-serif}
+h1,h2,h3{font-family:Montserrat,"Segoe UI",Arial,sans-serif;font-weight:800;color:var(--navy)}
+@media (prefers-color-scheme: dark){h1,h2,h3{color:#F5F5F5}}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--cta);outline-offset:2px}
+.progress{position:fixed;inset-block-start:0;inset-inline-start:0;height:3px;width:100%;background:var(--cta);transform-origin:0 50%;transform:scaleX(0);z-index:20}
+@supports (animation-timeline: scroll()){.progress{animation:grow linear both;animation-timeline:scroll(root)}}
+@keyframes grow{to{transform:scaleX(1)}}
+nav{position:sticky;inset-block-start:0;z-index:10;backdrop-filter:saturate(1.4) blur(12px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-block-end:1px solid var(--line)}
+nav .in{max-width:1080px;margin-inline:auto;padding:10px 24px;display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;white-space:nowrap;font:800 15px Montserrat,"Segoe UI",sans-serif;color:var(--navy)}
+@media (prefers-color-scheme: dark){.brand{color:#F5F5F5}}
+.brand img{height:26px;width:auto;display:block}
+.logo-dark{display:none!important}
+@media (prefers-color-scheme: dark){.logo-light{display:none!important}.logo-dark{display:block!important}}
+nav ul{list-style:none;display:flex;gap:6px;margin:0;padding:0;overflow-x:auto;margin-inline-start:auto}
+nav a{color:var(--muted);text-decoration:none;font-size:14px;padding:6px 12px;border-radius:999px;white-space:nowrap}
+nav a:hover,nav a.on{color:var(--ink);background:var(--soft)}
+main{max-width:1080px;margin-inline:auto;padding:0 24px 80px}
+.hero{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:center;padding-block:56px 40px}
+.eyebrow{display:inline-block;font-size:13px;font-weight:700;color:var(--accent);background:var(--soft);padding:4px 12px;border-radius:999px;margin-block-end:14px}
+h1{font-size:clamp(30px,4.6vw,48px);line-height:1.1;margin:0 0 16px;letter-spacing:-.01em}
+h1 .g{color:var(--accent)}
+.lead{font-size:18px;color:var(--muted);margin:0 0 22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-block-start:24px}
+.btn{display:inline-block;padding:11px 20px;border-radius:10px;font-weight:700;text-decoration:none;border:1px solid var(--accent);color:var(--accent);background:transparent}
+.btn:hover{background:var(--soft)}
+.btn.p{background:var(--cta);border-color:var(--cta);color:var(--ctaink)}
+.btn.p:hover{filter:brightness(.95)}
+.note{font-size:13px;color:var(--muted);margin:10px 0 0}
+.shot{border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);background:var(--surface)}
+.shot img{display:block;width:100%;height:auto}
+section.block{padding-block:52px;border-block-start:1px solid var(--line)}
+h2{font-size:clamp(22px,3vw,30px);margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 26px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 6px;font-size:18px}
+.card p{margin:0 0 10px}
+.card .n{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--soft);color:var(--accent);font-weight:800;margin-block-end:10px}
+.linkbox{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:var(--shadow)}
+.linkbox code{flex:1 1 320px;min-width:0;overflow-wrap:anywhere;font:600 14px/1.4 Consolas,"Cascadia Mono",monospace;background:var(--soft);padding:9px 12px;border-radius:8px;user-select:all}
+button.btn{cursor:pointer;font:inherit;font-weight:700}
+.ok{font-size:13px;color:var(--accent);min-height:1.2em}
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.tag{font-size:13px;color:var(--muted);margin-block-end:14px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding-inline-start:44px;padding-block:8px;border-block-end:1px dashed var(--line)}
+.steps li:last-child{border:0}
+.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;inset-block-start:8px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;color:#fff;background:var(--navy)}
+.steps li.opt{color:var(--muted)}
+.badge{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin-inline-end:6px}
+table.keys{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+table.keys th,table.keys td{text-align:left;padding:10px 14px;border-block-end:1px solid var(--line)}
+table.keys th{background:var(--navy);color:#fff;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+table.keys tr:last-child td{border-block-end:0}
+kbd{font:600 13px Consolas,"Cascadia Mono",monospace;background:var(--soft);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:2px 7px;white-space:nowrap}
+.links{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.links li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.links a{font-weight:700}
+.links span{display:block;font-size:13px;color:var(--muted)}
+h3.sec{font-size:19px;margin:34px 0 12px}
+.tour{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 18px;scrollbar-width:thin}
+.slide{flex:0 0 min(860px,88%);scroll-snap-align:center;display:grid;grid-template-columns:1.25fr 1fr;gap:22px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow)}
+.slide .shot{box-shadow:none}
+.slide h3{margin:0 0 8px;font-size:19px}
+.slide p{margin:0 0 10px;color:var(--muted)}
+.slide strong{color:var(--ink)}
+.hint{font-size:13px;color:var(--muted);text-align:center;margin-block-start:4px}
+.dots{display:flex;justify-content:center;gap:8px;margin-block-start:6px}
+.dots a{width:10px;height:10px;border-radius:50%;background:var(--line);display:block}
+.dots a:hover{background:var(--accent)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.list{margin:0;padding:0;list-style:none}
+.list li{padding:10px 0;border-block-end:1px solid var(--line)}
+.list li:last-child{border:0}
+.fix b{display:block}
+.warn{margin-block-start:28px;background:var(--warnsoft);color:var(--warn);border-inline-start:4px solid var(--cta);border-radius:10px;padding:14px 18px;font-weight:600}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:24px;border-block-start:1px solid var(--line)}
+@media (max-width:860px){.hero,.grid3,.paths,.two,.slide,.links{grid-template-columns:1fr}.hero{padding-block:36px 24px}nav .in{gap:10px;padding-inline:14px}main{padding-inline:14px}}
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<nav aria-label="Sections"><div class="in">
+<div class="brand"><img class="logo-light" src="assets/graymatter-logo-charcoal.png" alt="GrayMatter"><img class="logo-dark" src="assets/graymatter-logo-white.png" alt="GrayMatter"><span>D365 Dashboard</span></div>
+<ul>
+<li><a href="#open">Open it</a></li>
+<li><a href="#start">Before you start</a></li>
+<li><a href="#setup">Set up</a></li>
+<li><a href="#tour">Tour</a></li>
+<li><a href="#help">Help</a></li>
+</ul></div></nav>
+<main>
+<header class="hero">
+<div>
+<span class="eyebrow">Quick setup · about 5 minutes</span>
+<h1>GrayMatter <span class="g">D365 Dashboard</span></h1>
+<p class="lead">Your work email, calendar, Teams chats, OneNote pages and project hours in one window. It only <strong>reads</strong> your own accounts and never sends, deletes or changes anything.</p>
+<div class="chips"><span class="chip">Email</span><span class="chip">Calendar</span><span class="chip">Teams</span><span class="chip">OneNote</span><span class="chip">Project hours</span></div>
+<div class="cta"><a class="btn p" href="https://claude.ai/artifact/5e9FsxQd5s5xe4HqYApDVU" target="_blank" rel="noopener noreferrer">Open the dashboard</a><a class="btn" href="#open">Add a shortcut</a><a class="btn" href="#setup">Get set up</a></div>
+<p class="note">You need your GrayMatter Claude sign-in. If the link says you don't have access, ask David Geiger to share it with you.</p>
+</div>
+<div class="shot"><img src="assets/hero.jpg" alt="GrayMatter D365 Dashboard main view in light and dark themes, with sample data"></div>
+</header>
+
+<section class="block" id="open">
+<h2>Open it on your computer</h2>
+<p class="sub">One link, plus three ways to keep it one click away.</p>
+<div class="linkbox">
+<code id="dlink">https://claude.ai/artifact/5e9FsxQd5s5xe4HqYApDVU</code>
+<button class="btn" type="button" id="copy">Copy link</button>
+<a class="btn p" href="https://claude.ai/artifact/5e9FsxQd5s5xe4HqYApDVU" target="_blank" rel="noopener noreferrer">Open</a>
+</div>
+<div class="ok" id="copied" role="status" aria-live="polite"></div>
+
+<h3 class="sec">Add a shortcut</h3>
+<div class="grid3">
+<div class="card"><h3>1. Desktop shortcut</h3>
+<p>Windows. Double-click to open the dashboard in your usual browser.</p>
+<p><a class="btn" href="GrayMatter-D365-Dashboard.url" download>Download shortcut</a></p>
+<p class="note">Save it to your Desktop. If your browser asks whether to keep the file, choose Keep.</p></div>
+<div class="card"><h3>2. Taskbar app</h3>
+<p>Edge or Chrome. Open the dashboard link, then:</p>
+<p><strong>Edge:</strong> Settings and more (…) &gt; Apps &gt; Install this site as an app.<br><strong>Chrome:</strong> menu (⋮) &gt; Cast, save and share &gt; Install page as app.</p>
+<p class="note">Menu names vary a little by version. Then right-click the app on the taskbar and choose Pin.</p></div>
+<div class="card"><h3>3. Claude desktop app</h3>
+<p>Windows 10 or later. Gives the dashboard its own window and the see-through option.</p>
+<p><a class="btn" href="https://claude.com/download" target="_blank" rel="noopener noreferrer">Download Claude</a></p>
+<p class="note">After you install and sign in, follow path B below.</p></div>
+</div>
+
+<h3 class="sec">Keyboard shortcuts (Windows)</h3>
+<table class="keys">
+<thead><tr><th scope="col">Press</th><th scope="col">What it does</th></tr></thead>
+<tbody>
+<tr><td><kbd>Ctrl</kbd> + <kbd>D</kbd></td><td>Bookmark the dashboard page in your browser</td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>B</kbd></td><td>Show or hide the bookmarks bar</td></tr>
+<tr><td><kbd>Win</kbd> + <kbd>1</kbd> to <kbd>9</kbd></td><td>Open the app pinned in that position on your taskbar</td></tr>
+<tr><td><kbd>Win</kbd>, then type its name</td><td>Find the installed app from the Start menu</td></tr>
+<tr><td><kbd>Alt</kbd> + <kbd>Tab</kbd></td><td>Switch between open windows</td></tr>
+<tr><td><kbd>F5</kbd></td><td>Reload the page if something looks stuck</td></tr>
+</tbody></table>
+
+<h3 class="sec">Links you may need</h3>
+<ul class="links">
+<li><a href="https://claude.ai" target="_blank" rel="noopener noreferrer">Sign in to Claude</a><span>Use your GrayMatter account.</span></li>
+<li><a href="https://claude.com/download" target="_blank" rel="noopener noreferrer">Download the Claude desktop app</a><span>Windows, macOS and more.</span></li>
+<li><a href="https://support.claude.com/en/articles/15183774-connect-to-microsoft-365" target="_blank" rel="noopener noreferrer">Connect Claude to Microsoft 365</a><span>Official steps for your work account.</span></li>
+<li><a href="https://support.claude.com/en/articles/10065433-install-claude-desktop" target="_blank" rel="noopener noreferrer">Install Claude Desktop</a><span>Official install guide.</span></li>
+</ul>
+</section>
+
+<section class="block" id="start">
+<h2>Before you start</h2>
+<p class="sub">Everyone needs these three things.</p>
+<div class="grid3">
+<div class="card"><div class="n">1</div><h3>GrayMatter Claude account</h3><p>Signed in at <a href="https://claude.ai" target="_blank" rel="noopener noreferrer">claude.ai</a>.</p></div>
+<div class="card"><div class="n">2</div><h3>Microsoft 365 connected</h3><p>In Claude, open <strong>Customize &gt; Connectors</strong> (older layouts: <strong>Settings &gt; Connectors</strong>), find Microsoft 365 and choose <strong>Connect</strong>. Use your GrayMatter work account, not a personal one.</p></div>
+<div class="card"><div class="n">3</div><h3>The dashboard link</h3><p>At the top of this page. If it says you don't have access, ask David Geiger to share it with you.</p></div>
+</div>
+</section>
+
+<section class="block" id="setup">
+<h2>Pick your path</h2>
+<p class="sub">Use it in a browser, or give it its own window with the Claude desktop app.</p>
+<div class="paths">
+<div class="card path">
+<h3>A. Without the desktop app</h3>
+<div class="tag">Runs in your web browser. Nothing to install.</div>
+<ol class="steps">
+<li>Sign in to your GrayMatter Claude account in your browser.</li>
+<li>Open the <a href="https://claude.ai/artifact/5e9FsxQd5s5xe4HqYApDVU" target="_blank" rel="noopener noreferrer">dashboard link</a>.</li>
+<li>When asked for permission to read Microsoft 365, choose <strong>Allow</strong>.</li>
+<li>Check the Main view: email, Up next, Teams chats and calendar fill in within a minute.</li>
+<li>Press <kbd>Ctrl</kbd> + <kbd>D</kbd> to bookmark it, or use a shortcut above.</li>
+</ol></div>
+<div class="card path">
+<h3>B. With the Claude desktop app</h3>
+<div class="tag">Windows. Gives the dashboard its own window.</div>
+<ol class="steps">
+<li><a href="https://claude.com/download" target="_blank" rel="noopener noreferrer">Download and install Claude</a>, then sign in.</li>
+<li>Open the <a href="https://claude.ai/artifact/5e9FsxQd5s5xe4HqYApDVU" target="_blank" rel="noopener noreferrer">dashboard link</a> and choose <strong>Allow</strong> on the Microsoft 365 permission popup.</li>
+<li>Check the Main view fills in within a minute.</li>
+<li><strong>Settings</strong> (top right) &gt; <strong>Desktop app</strong> &gt; <strong>Install as desktop app</strong>, then open it from the Start menu. Right-click it on the taskbar to pin it.</li>
+<li class="opt"><span class="badge">Optional</span><strong>Settings</strong> &gt; <strong>Window</strong> &gt; turn on <strong>See-through window</strong>, then approve the Overlay permission.</li>
+</ol></div>
+</div>
+</section>
+
+<section class="block" id="tour">
+<h2>Tour of the views</h2>
+<p class="sub">Scroll sideways through the four views. The screenshots use made-up sample data.</p>
+<div class="tour" tabindex="0" aria-label="Dashboard views">
+<article class="slide" id="v-main">
+<div class="shot"><img src="assets/view-main.jpg" alt="Main view with email list, Up next, Teams chats and a two-week calendar, using sample data" loading="lazy"></div>
+<div><span class="badge">1 of 4</span><h3>Main: your day at a glance</h3>
+<p>The left column lists the past week's email; the red badge on <strong>Main</strong> is the unread count. Filter with <strong>All</strong>, <strong>Internal</strong> or <strong>External</strong>, or use <strong>Unread only</strong> in the top bar.</p>
+<p><strong>Up next</strong> shows your next meetings. <strong>Teams</strong> shows your newest chats, and <strong>All chats</strong> opens the full list. The two-week calendar sits underneath.</p></div>
+</article>
+<article class="slide" id="v-cal">
+<div class="shot"><img src="assets/view-calendar.jpg" alt="Calendar view showing a work week with colored meetings and a categories legend, using sample data" loading="lazy"></div>
+<div><span class="badge">2 of 4</span><h3>Calendar: the full picture</h3>
+<p>Click a day in the mini calendar to jump to it, or choose <strong>Go to today</strong>. Switch the range with <strong>Day</strong>, <strong>Work week</strong>, <strong>Week</strong>, <strong>2 weeks</strong> and <strong>Month</strong>.</p>
+<p>Meetings are colored by your Outlook categories, listed under <strong>Categories</strong>. Match the colors to Outlook in <strong>Settings</strong>.</p></div>
+</article>
+<article class="slide" id="v-one">
+<div class="shot"><img src="assets/view-onenote.jpg" alt="OneNote view with notebook picker, sections, pages and a page preview, using sample data" loading="lazy"></div>
+<div><span class="badge">3 of 4</span><h3>OneNote: browse your notes</h3>
+<p>Pick a notebook from the drop-down, search it, then choose a section and a page. The right side shows a short preview with the notebook, section and last edit date.</p>
+<p>Choose <strong>Open in OneNote</strong> to read or edit the full page.</p></div>
+</article>
+<article class="slide" id="v-proj">
+<div class="shot"><img src="assets/view-projects.jpg" alt="Projects view with a weekly timesheet grid, hours against budget and recent timesheets, using sample data" loading="lazy"></div>
+<div><span class="badge">4 of 4</span><h3>Projects: your hours</h3>
+<p>This week's hours by project and day, your hours against each project budget, and the status of recent timesheets.</p>
+<p>It shows sample data until D365 is connected, and a banner says so.</p></div>
+</article>
+</div>
+<div class="dots" aria-label="Jump to view"><a href="#v-main" aria-label="Main view"></a><a href="#v-cal" aria-label="Calendar view"></a><a href="#v-one" aria-label="OneNote view"></a><a href="#v-proj" aria-label="Projects view"></a></div>
+<p class="hint">Swipe, scroll sideways or use the dots</p>
+</section>
+
+<section class="block" id="help">
+<div class="two">
+<div class="card"><h2 style="font-size:22px">Good to know</h2>
+<ul class="list">
+<li>Shows only what your own Microsoft 365 account can see.</li>
+<li>To reply, send or edit, buttons open Outlook or Teams.</li>
+<li>Teams and OneNote show short previews; open the item to read it in full.</li>
+<li>Projects shows sample data until D365 is connected, and a banner says so.</li>
+<li>Your settings stay on your computer.</li>
+</ul></div>
+<div class="card"><h2 style="font-size:22px">If something doesn't work</h2>
+<ul class="list fix">
+<li><b>The link says you don't have access</b>Ask David Geiger to share the dashboard with you.</li>
+<li><b>"Microsoft 365 isn't connected" banner</b>Reconnect Microsoft 365 in Claude's connector settings, then press Refresh.</li>
+<li><b>No Connect button for Microsoft 365</b>Your IT administrator needs to enable the connector for GrayMatter. Personal Microsoft accounts don't work.</li>
+<li><b>Teams or OneNote stays empty</b>Your IT administrator may need to approve access. Contact the IT help desk.</li>
+<li><b>Still stuck, or the data looks wrong</b>Contact David Geiger. If you think something was exposed, tell your Departmental AI Lead or the AI Governance channel.</li>
+</ul></div>
+</div>
+<div class="warn">The dashboard shows confidential company data. Treat it that way.</div>
+</section>
+</main>
+<footer>GrayMatter D365 Dashboard · Quick setup · November 29, 2026 · Draft for review</footer>
+<script>
+(function(){
+  var URL_="https://claude.ai/artifact/5e9FsxQd5s5xe4HqYApDVU";
+  var links=[].slice.call(document.querySelectorAll('nav a'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id);});}});},{rootMargin:'-45% 0px -50% 0px'});
+    ['open','start','setup','tour','help'].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+  }
+  var btn=document.getElementById('copy'), msg=document.getElementById('copied');
+  btn.addEventListener('click',function(){
+    function done(t){msg.textContent=t;setTimeout(function(){msg.textContent='';},4000);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(URL_).then(function(){done('Link copied.');},function(){done('Press Ctrl+C to copy the selected link.');selectLink();});}
+    else{selectLink();done('Press Ctrl+C to copy the selected link.');}
+  });
+  function selectLink(){var r=document.createRange();r.selectNodeContents(document.getElementById('dlink'));var s=window.getSelection();s.removeAllRanges();s.addRange(r);}
+})();
+</script>
+</body>
+</html>
